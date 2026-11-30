@@ -1450,6 +1450,10 @@ function loadArt(src, onok){ const im = new Image(); im.onload = () => { onok(im
 loadArt("assets/nabo/nabo-unified-v1.webp", im => { R.img.nabo = im; });
 R.img.run = [];
 for (let i = 0; i < 5; i++) loadArt(`assets/nabo/run-${i + 1}.webp`, im => { R.img.run[i] = im; });
+R.img.jumpFrames = [];
+for (let i = 0; i < 6; i++) loadArt(`assets/nabo/jump-${i + 1}.webp`, im => { R.img.jumpFrames[i] = im; });
+R.img.hitFrames = [];
+for (let i = 0; i < 4; i++) loadArt(`assets/nabo/hit-${i + 1}.webp`, im => { R.img.hitFrames[i] = im; });
 loadArt("assets/nabo/jump.webp", im => { R.img.jump = im; });
 loadArt("assets/nabo/hit.webp", im => { R.img.hit = im; });
 for (const k of ["bg-far", "bg-near"]) { const im = new Image(); im.onload = () => { R.img[k] = im; }; im.src = "assets/run/" + k + ".png"; }
@@ -1584,8 +1588,11 @@ function runDraw(){
   const runFrames = R.img.run;
   const runSeq = [0, 1, 2, 3, 4, 3, 2, 1];
   const runFrame = runFrames[runSeq[Math.floor(R.feet * 2) % runSeq.length]] || runFrames[0];
-  const im = R.jump > 0 ? (R.img.jump || R.img.nabo)
-    : R.stumble > 0 ? (R.img.hit || R.img.nabo)
+  const jumpFrames = R.img.jumpFrames, hitFrames = R.img.hitFrames;
+  const jumpIndex = Math.min(jumpFrames.length - 1, Math.floor((1 - R.jump) * jumpFrames.length));
+  const hitIndex = Math.min(hitFrames.length - 1, Math.floor((1 - R.stumble) * hitFrames.length));
+  const im = R.jump > 0 ? (jumpFrames[jumpIndex] || jumpFrames.find(Boolean) || R.img.jump || R.img.nabo)
+    : R.stumble > 0 ? (hitFrames[hitIndex] || hitFrames.find(Boolean) || R.img.hit || R.img.nabo)
     : moving ? (runFrame || R.img.nabo)
     : (runFrames[0] || R.img.nabo);
   if (im) {
