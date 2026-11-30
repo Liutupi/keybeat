@@ -1,6 +1,6 @@
 # NABO 跑酷素材清单
 
-跑酷模式按动作使用同一 NABO 的不同姿势：跑动播放 `run-1.webp` 到 `run-5.webp`，跳跃使用 `jump.webp`，碰撞使用 `hit.webp`。五张跑步帧按正向再反向顺序循环；更多连续帧仍待制作。
+跑酷模式按动作使用同一 NABO 的不同姿势：跑动播放 `run-1.webp` 到 `run-5.webp`，跳跃播放 `jump-1.webp` 到 `jump-6.webp`，碰撞播放 `hit-1.webp` 到 `hit-4.webp`。五张跑步帧按正向再反向顺序循环；更多连续跑步帧仍待制作。
 
 所有图都以 `NABO-bust-neutral-master-868x1116.png` 为形象基准：每次出图都把这张图一起发给 GPT，并要求"角色的脸、配色、比例与参考图完全一致"。
 
