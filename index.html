@@ -1448,6 +1448,10 @@ function artSettled(){ return R.loaded + R.failed >= 1; }
 function markArt(ok){ if (ok) R.loaded++; else R.failed++; if (R.holdCount && artSettled()) { R.holdCount = false; startCount(); } }
 function loadArt(src, onok){ const im = new Image(); im.onload = () => { onok(im); markArt(true); }; im.onerror = () => markArt(false); im.src = src; }
 loadArt("assets/nabo/nabo-unified-v1.webp", im => { R.img.nabo = im; });
+R.img.run = [];
+for (let i = 0; i < 5; i++) loadArt(`assets/nabo/run-${i + 1}.webp`, im => { R.img.run[i] = im; });
+loadArt("assets/nabo/jump.webp", im => { R.img.jump = im; });
+loadArt("assets/nabo/hit.webp", im => { R.img.hit = im; });
 for (const k of ["bg-far", "bg-near"]) { const im = new Image(); im.onload = () => { R.img[k] = im; }; im.src = "assets/run/" + k + ".png"; }
 function runReset(){
   Object.assign(R, {obs:[], dist:0, lives:3, jump:0, stumble:0, knock:0, iframe:0, heartT:[0,0,0], last:performance.now(), t:0,
@@ -1570,15 +1574,20 @@ function runDraw(){
     rx.fillText(o.c === " " ? "␣" : o.c, x, y + bh / 2 + 1);
   }
   const moving = R.vel > .05 || R.kick > 0;
-  const seq = [0, 1, 2, 3, 4, 3, 2, 1], fi = seq[Math.floor(R.feet * 2) % seq.length];
   const arc = R.jump > 0 ? Math.sin((1 - R.jump) * Math.PI) * (reduced ? .4 : 1) : 0;
   const bob = (!reduced && moving && R.jump === 0 && R.stumble <= 0) ? Math.abs(Math.sin(R.feet * Math.PI)) * m.bobAmp : 0;
   let y = gy - m.size - arc * m.jumpAmp - bob; if (y < 1) y = 1;
   const knock = R.knock > 0 ? Math.sin(R.knock * Math.PI) * m.size * .26 : 0, x = NX * cw - knock;
   rx.save(); rx.translate(x, gy - 2); rx.scale(1 - arc * .35, .22); rx.globalAlpha = .28 * (1 - arc * .5); rx.fillStyle = "#000";
   rx.beginPath(); rx.ellipse(0, 0, m.size * .2, m.size * .2, 0, 0, 6.283); rx.fill(); rx.restore();
-  // Use the same approved NABO artwork for every state so the character never changes identity.
-  const im = R.img.nabo;
+  // Keep NABO's identity consistent while using a pose that matches each action.
+  const runFrames = R.img.run;
+  const runSeq = [0, 1, 2, 3, 4, 3, 2, 1];
+  const runFrame = runFrames[runSeq[Math.floor(R.feet * 2) % runSeq.length]] || runFrames[0];
+  const im = R.jump > 0 ? (R.img.jump || R.img.nabo)
+    : R.stumble > 0 ? (R.img.hit || R.img.nabo)
+    : moving ? (runFrame || R.img.nabo)
+    : (runFrames[0] || R.img.nabo);
   if (im) {
     rx.save(); if (R.iframe > 0 && ((R.t * 14) | 0) % 2 === 0) rx.globalAlpha = .3;
     rx.translate(x, y + m.size / 2);
