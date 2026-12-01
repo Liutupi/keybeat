@@ -1449,7 +1449,7 @@ function markArt(ok){ if (ok) R.loaded++; else R.failed++; if (R.holdCount && ar
 function loadArt(src, onok){ const im = new Image(); im.onload = () => { onok(im); markArt(true); }; im.onerror = () => markArt(false); im.src = src; }
 loadArt("assets/nabo/nabo-unified-v1.webp", im => { R.img.nabo = im; });
 R.img.run = [];
-for (let i = 0; i < 5; i++) loadArt(`assets/nabo/run-${i + 1}.webp`, im => { R.img.run[i] = im; });
+for (let i = 0; i < 8; i++) loadArt(`assets/nabo/run-${i + 1}.webp`, im => { R.img.run[i] = im; });
 R.img.jumpFrames = [];
 for (let i = 0; i < 6; i++) loadArt(`assets/nabo/jump-${i + 1}.webp`, im => { R.img.jumpFrames[i] = im; });
 R.img.hitFrames = [];
@@ -1586,7 +1586,7 @@ function runDraw(){
   rx.beginPath(); rx.ellipse(0, 0, m.size * .2, m.size * .2, 0, 0, 6.283); rx.fill(); rx.restore();
   // Keep NABO's identity consistent while using a pose that matches each action.
   const runFrames = R.img.run;
-  const runSeq = [0, 1, 2, 3, 4, 3, 2, 1];
+  const runSeq = [0, 1, 2, 3, 4, 5, 6, 7];
   const runFrame = runFrames[runSeq[Math.floor(R.feet * 2) % runSeq.length]] || runFrames[0];
   const jumpFrames = R.img.jumpFrames, hitFrames = R.img.hitFrames;
   const jumpIndex = Math.min(jumpFrames.length - 1, Math.floor((1 - R.jump) * jumpFrames.length));
