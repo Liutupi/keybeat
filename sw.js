@@ -1,6 +1,6 @@
 // KEYBEAT offline cache. The page itself is fetched from the network first so updates show up;
 // word lists, icons and fonts are served from cache and refreshed in the background.
-const CACHE = "keybeat-v15";
+const CACHE = "keybeat-v16";
 const SHELL = [
   "./", "index.html", "manifest.webmanifest", "icons/icon-192.png",
   "assets/nabo/nabo-unified-v1.webp",
