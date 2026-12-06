@@ -2,7 +2,7 @@
 
 跑酷模式按动作使用同一 NABO 的不同姿势：跑动播放 `run-1.webp` 到 `run-8.webp`，跳跃播放 `jump-1.webp` 到 `jump-6.webp`，碰撞播放 `hit-1.webp` 到 `hit-4.webp`。八张跑步帧按顺序循环。
 
-所有图都以 `NABO-bust-neutral-master-868x1116.png` 为形象基准：每次出图都把这张图一起发给 GPT，并要求"角色的脸、配色、比例与参考图完全一致"。
+所有图都以 `D:\英语打字游戏\NABO跑酷协作\参考图\NABO-reference-sheet.png` 为形象基准：每次出图都把这张图一起发给 GPT，并要求角色的脸、配色和比例与参考图一致。`NABO-full-idle.png` 可作正面比例补充参考。
 
 ## 一、GPT 出图
 
